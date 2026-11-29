@@ -8,7 +8,7 @@
 #include <QWidget>
 
 #include "mapconfig.h"
-#include "imagemapmetadata.h"
+#include "mapmetadata.h"
 
 #include "mapmarker.h"
 #include "playermapmarker.h"
@@ -26,9 +26,9 @@ public:
 
     MapMarker player();
 
-    bool loadSvgMap(const QString &path, const QString &layerId = {},
-                    const QString &defaultLayerId = {});
-    bool loadImageMap(const ImageMapLayer &layer, const ImageMapLayer &defaultLayer);
+    bool loadSvgMap(const QString &path, const QString &layerId = { },
+                    const QString &defaultLayerId = { });
+    bool loadImageMap(const MapLayer &layer, const MapLayer &defaultLayer);
 
     void removeGroup(const QString &group);
     void removeGroups(const QString &prefix);
@@ -38,7 +38,7 @@ public:
 
     void addItems(const QList<TarkovApi::MapItemPtr> &items, const MapConfig &config);
 
-    void addLabels(const MapConfig &config, const QString &layerId = {});
+    void addLabels(const MapConfig &config, const QString &layerId = { });
 
 private:
     QGraphicsItem *m_map = nullptr;
@@ -46,7 +46,7 @@ private:
     PlayerMapMarker *m_playerMarker = nullptr;
     QList<MapMarker *> m_markers;
     QHash<QString, bool> m_groupVisibility;
-    std::optional<ImageMapLayer> m_imageLayer;
+    std::optional<MapLayer> m_imageLayer;
     qreal m_zoomFactor = 1.0;
     QString m_currentMapPath;
 

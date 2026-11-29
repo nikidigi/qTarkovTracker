@@ -1,7 +1,9 @@
 {
+  "type": "png",
   "zoom": 4,
-  "layers": {
-    "main": {
+  "layers": [
+    {
+      "id": "main",
       "file": "main.png",
       "offsetX": 134,
       "offsetY": 307,
@@ -14,6 +16,6 @@
         "ru": "Основной"
       }
     }
-  },
+  ],
   "defaultLayer": "main"
 }

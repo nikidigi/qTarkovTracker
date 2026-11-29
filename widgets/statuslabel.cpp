@@ -2,18 +2,14 @@
 
 #include <QStyle>
 
-StatusLabel::StatusLabel(QWidget *parent)
-    : QLabel(parent)
+StatusLabel::StatusLabel(QWidget *parent) : QLabel(parent)
 {
     m_timer.setSingleShot(true);
 
-    connect(&m_timer, &QTimer::timeout,
-            this, &StatusLabel::resetStatus);
+    connect(&m_timer, &QTimer::timeout, this, &StatusLabel::resetStatus);
 }
 
-void StatusLabel::showStatus(const QString &message,
-                             const QString &status,
-                             int duration)
+void StatusLabel::showStatus(const QString &message, const QString &status, int duration)
 {
     if (!m_timer.isActive())
         m_defaultText = text();

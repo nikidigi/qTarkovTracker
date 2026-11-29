@@ -90,7 +90,7 @@ QString MapConfig::levelNameForSvgLayer(const QString &layerId) const
             return level.name;
     }
 
-    return {};
+    return { };
 }
 
 bool MapConfig::labelVisibleOnLevel(const MapLabel &label, const QString &levelName) const
@@ -109,8 +109,8 @@ bool MapConfig::labelVisibleOnLevel(const MapLabel &label, const QString &levelN
             if (label.top > range.first && label.bottom < range.second)
                 return true;
 
-            if (label.bottom == label.top &&
-                label.bottom >= range.first && label.top <= range.second)
+            if (label.bottom == label.top && label.bottom >= range.first
+                && label.top <= range.second)
                 return true;
         }
 

@@ -14,5 +14,4 @@ public:
     QSize minimumSizeHint() const override;
 };
 
-
 #endif // AUTOWIDTHCOMBOBOX_H

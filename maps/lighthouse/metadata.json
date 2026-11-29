@@ -1,0 +1,15 @@
+{
+  "type": "svg",
+  "file": "map.svg",
+  "defaultLayer": "Ground_Level",
+  "layers": [
+    {
+      "id": "Ground_Level",
+      "mapLevel": "Ground level",
+      "name": {
+        "en": "Ground level",
+        "ru": "Первый этаж"
+      }
+    }
+  ]
+}

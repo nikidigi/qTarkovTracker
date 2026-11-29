@@ -21,11 +21,11 @@ qt_add_executable(qTarkovTracker
     README.md
 
     appsettings.h appsettings.cpp
-    imagemapmetadata.h imagemapmetadata.cpp
     mapconfig.cpp
     mapconfig.h
     mapconfigloader.cpp
     mapconfigloader.h
+    mapmetadata.h mapmetadata.cpp
     screenshotparser.h
     screenshotwatcher.h screenshotwatcher.cpp
     settingsdialog.h settingsdialog.cpp settingsdialog.ui
@@ -42,13 +42,13 @@ qt_add_executable(qTarkovTracker
     widgets/headerwidget.h widgets/headerwidget.cpp
     widgets/iconmapmarker.h widgets/iconmapmarker.cpp
     widgets/imagemapitem.h widgets/imagemapitem.cpp
-    widgets/svgmapitem.h widgets/svgmapitem.cpp
     widgets/mapmarker.h widgets/mapmarker.cpp
     widgets/maptooltip.h widgets/maptooltip.cpp
     widgets/mapview.h widgets/mapview.cpp
     widgets/playermapmarker.h widgets/playermapmarker.cpp
     widgets/pulseeffectitem.h widgets/pulseeffectitem.cpp
     widgets/statuslabel.h widgets/statuslabel.cpp
+    widgets/svgmapitem.h widgets/svgmapitem.cpp
 )
 
 find_package(Git REQUIRED)

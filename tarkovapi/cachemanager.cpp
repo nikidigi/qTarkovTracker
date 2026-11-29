@@ -82,8 +82,7 @@ bool CacheManager::put(const QUrl &url, const QJsonObject &data) const
 
 bool CacheManager::clear()
 {
-    const QString path =
-            QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/api";
+    const QString path = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/api";
 
     QDir dir(path);
 

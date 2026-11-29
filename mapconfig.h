@@ -6,7 +6,6 @@
 #include <QPointF>
 #include <QSize>
 #include <QString>
-#include <QUrl>
 
 struct MapLabel
 {
@@ -20,13 +19,6 @@ struct MapLabel
     double top = 10000;
 };
 
-struct SvgMapLayer
-{
-    QString id;
-    QString name;
-    QList<QPair<double, double>> heightRanges;
-};
-
 struct MapLevel
 {
     QString name;
@@ -37,9 +29,6 @@ struct MapLevel
 struct MapConfig
 {
     QString id;
-    QUrl svgPath;
-    QString defaultSvgLayer;
-    QList<SvgMapLayer> svgLayers;
     QList<MapLevel> levels;
 
     bool labelVisibleOnLevel(const MapLabel &label, const QString &levelName) const;

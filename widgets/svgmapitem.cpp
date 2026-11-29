@@ -8,8 +8,8 @@ bool SvgMapItem::load(const QString &filePath, const QString &layerId,
     if (!m_renderer.load(filePath))
         return false;
 
-    if ((!layerId.isEmpty() && !m_renderer.elementExists(layerId)) ||
-        (!defaultLayerId.isEmpty() && !m_renderer.elementExists(defaultLayerId)))
+    if ((!layerId.isEmpty() && !m_renderer.elementExists(layerId))
+        || (!defaultLayerId.isEmpty() && !m_renderer.elementExists(defaultLayerId)))
         return false;
 
     prepareGeometryChange();
@@ -23,8 +23,8 @@ void SvgMapItem::paintLayer(QPainter *painter, const QString &id)
 {
     // Element bounds are in local SVG coordinates. Map them into the
     // document's coordinate system so changing floors never shifts/scales the map.
-    const QRectF bounds = m_renderer.transformForElement(id).mapRect(
-            m_renderer.boundsOnElement(id));
+    const QRectF bounds =
+            m_renderer.transformForElement(id).mapRect(m_renderer.boundsOnElement(id));
     m_renderer.render(painter, id, bounds);
 }
 

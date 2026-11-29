@@ -272,7 +272,7 @@ bool MapView::loadSvgMap(const QString &filePath, const QString &layerId,
     resetTransform();
 
     m_map = map.release();
-    m_imageLayer = {};
+    m_imageLayer = { };
 
     scene()->addItem(m_map);
 
@@ -287,7 +287,7 @@ bool MapView::loadSvgMap(const QString &filePath, const QString &layerId,
     return true;
 }
 
-bool MapView::loadImageMap(const ImageMapLayer &layer, const ImageMapLayer &defaultLayer)
+bool MapView::loadImageMap(const MapLayer &layer, const MapLayer &defaultLayer)
 {
     auto map = std::make_unique<ImageMapItem>();
 
@@ -299,8 +299,7 @@ bool MapView::loadImageMap(const ImageMapLayer &layer, const ImageMapLayer &defa
     std::unique_ptr<ImageMapItem> baseMap;
 
     if (!isDefaultLayer) {
-        if (layer.sourceSize != defaultLayer.sourceSize ||
-            layer.zoom != defaultLayer.zoom) {
+        if (layer.sourceSize != defaultLayer.sourceSize || layer.zoom != defaultLayer.zoom) {
             qWarning() << "Incompatible image map layers";
             return false;
         }
@@ -344,7 +343,6 @@ bool MapView::loadImageMap(const ImageMapLayer &layer, const ImageMapLayer &defa
 
     return true;
 }
-
 
 QPointF MapView::convertPosition(const MapConfig &config, double gameX, double gameZ) const
 {
@@ -395,21 +393,13 @@ void MapView::fitMap()
     if (bounds.isEmpty())
         return;
 
-    const QRectF sceneRect = bounds.adjusted(
-            -bounds.width() * 0.1,
-            -bounds.height() * 0.1,
-            bounds.width() * 0.1,
-            bounds.height() * 0.1
-            );
+    const QRectF sceneRect = bounds.adjusted(-bounds.width() * 0.1, -bounds.height() * 0.1,
+                                             bounds.width() * 0.1, bounds.height() * 0.1);
 
     scene()->setSceneRect(sceneRect);
 
-    const QRectF viewRect = bounds.adjusted(
-            -bounds.width() * 0.05,
-            -bounds.height() * 0.05,
-            bounds.width() * 0.05,
-            bounds.height() * 0.05
-            );
+    const QRectF viewRect = bounds.adjusted(-bounds.width() * 0.05, -bounds.height() * 0.05,
+                                            bounds.width() * 0.05, bounds.height() * 0.05);
 
     fitInView(viewRect, Qt::KeepAspectRatio);
     scale(m_zoomFactor, m_zoomFactor);

@@ -7,8 +7,7 @@
 class SvgMapItem final : public QGraphicsItem
 {
 public:
-    bool load(const QString &filePath, const QString &layerId,
-              const QString &defaultLayerId);
+    bool load(const QString &filePath, const QString &layerId, const QString &defaultLayerId);
 
     QRectF boundingRect() const override { return m_bounds; }
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *, QWidget *) override;

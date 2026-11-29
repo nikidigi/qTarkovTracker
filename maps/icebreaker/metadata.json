@@ -1,8 +1,10 @@
 {
+  "type": "png",
   "zoom": 5,
   "defaultLayer": "06_infirmary",
-  "layers": {
-    "00_control_room": {
+  "layers": [
+    {
+      "id": "00_control_room",
       "mapLevel": "Control Room",
       "name": {
         "en": "Control Room",
@@ -16,7 +18,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "01_engine_room": {
+    {
+      "id": "01_engine_room",
       "mapLevel": "Engine Room",
       "name": {
         "en": "Engine Room",
@@ -30,7 +33,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "02_engine_room_upper": {
+    {
+      "id": "02_engine_room_upper",
       "mapLevel": "Engine Room (upper)",
       "name": {
         "en": "Upper Engine Room",
@@ -44,7 +48,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "03_fuel_pumps_lower": {
+    {
+      "id": "03_fuel_pumps_lower",
       "mapLevel": "Fuel Pumps (lower)",
       "name": {
         "en": "Lower Fuel Pumps",
@@ -58,7 +63,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "04_fuel_pumps": {
+    {
+      "id": "04_fuel_pumps",
       "mapLevel": "Fuel Pumps",
       "name": {
         "en": "Fuel Pumps",
@@ -72,7 +78,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "05_storage_ecurity": {
+    {
+      "id": "05_storage_ecurity",
       "mapLevel": "Storage/Security",
       "name": {
         "en": "Storage / Security",
@@ -86,7 +93,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "06_infirmary": {
+    {
+      "id": "06_infirmary",
       "mapLevel": "Infirmary",
       "name": {
         "en": "Infirmary",
@@ -100,7 +108,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "07_helipad": {
+    {
+      "id": "07_helipad",
       "mapLevel": "Helipad",
       "name": {
         "en": "Helipad",
@@ -114,7 +123,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "08_gym-canteen": {
+    {
+      "id": "08_gym-canteen",
       "mapLevel": "Gym/Canteen",
       "name": {
         "en": "Gym / Canteen",
@@ -128,7 +138,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "09_accommodation_lower": {
+    {
+      "id": "09_accommodation_lower",
       "mapLevel": "Accommodation (lower)",
       "name": {
         "en": "Lower Accommodation",
@@ -142,7 +153,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "10_accommodation_mid": {
+    {
+      "id": "10_accommodation_mid",
       "mapLevel": "Accommodation (mid)",
       "name": {
         "en": "Middle Accommodation",
@@ -156,7 +168,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "11_accommodation_upper": {
+    {
+      "id": "11_accommodation_upper",
       "mapLevel": "Accommodation (upper)",
       "name": {
         "en": "Upper Accommodation",
@@ -170,7 +183,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "12_officers_deck": {
+    {
+      "id": "12_officers_deck",
       "mapLevel": "Officers' Deck",
       "name": {
         "en": "Officers' Deck",
@@ -184,7 +198,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "13_stairs_blocked": {
+    {
+      "id": "13_stairs_blocked",
       "mapLevel": "Stairs (blocked)",
       "name": {
         "en": "Blocked Stairs",
@@ -198,7 +213,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "14_bridge": {
+    {
+      "id": "14_bridge",
       "mapLevel": "Bridge",
       "name": {
         "en": "Bridge",
@@ -212,7 +228,8 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     },
-    "15_bridge_roof": {
+    {
+      "id": "15_bridge_roof",
       "mapLevel": "Bridge Roof",
       "name": {
         "en": "Bridge Roof",
@@ -226,5 +243,5 @@
       "sourceWidth": 8192,
       "sourceHeight": 8192
     }
-  }
+  ]
 }

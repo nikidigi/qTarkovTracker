@@ -25,12 +25,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     ui->header->initialize(m_settings);
 
     setWindowTitle(QString("qTarkovTracker %1").arg(QApplication::applicationVersion()));
-    setWindowFlags(
-            Qt::Window |
-            Qt::FramelessWindowHint |
-            Qt::WindowSystemMenuHint |
-            Qt::WindowMinimizeButtonHint
-            );
+    setWindowFlags(Qt::Window | Qt::FramelessWindowHint | Qt::WindowSystemMenuHint
+                   | Qt::WindowMinimizeButtonHint);
 
     loadMaps();
     loadSettings();
@@ -90,9 +86,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     });
 
     // Allow some time for the window to finish initializing before any drawing begins
-    QTimer::singleShot(100, this, [this]() {
-        fetchAll();
-    });
+    QTimer::singleShot(100, this, [this]() { fetchAll(); });
 }
 
 MainWindow::~MainWindow()
@@ -119,10 +113,9 @@ void MainWindow::loadMaps()
     ui->mapsComboBox->clear();
 
     for (const auto &config : maps) {
-        const QString svgPath = mapsDir.absoluteFilePath(config.id + ".svg");
         const QString metadataPath = mapsDir.absoluteFilePath(config.id + "/metadata.json");
 
-        if (!QFileInfo(svgPath).isFile() && !QFileInfo(metadataPath).isFile())
+        if (!QFileInfo(metadataPath).isFile())
             continue;
 
         ui->mapsComboBox->addItem(config.id, QVariant::fromValue(config));
@@ -231,22 +224,22 @@ void MainWindow::updateItems()
     ui->mapView->addItems(items, config);
 }
 
-const ImageMapMetadata *MainWindow::imageMapMetadata(const QString &mapId)
+const MapMetadata *MainWindow::mapMetadata(const QString &mapId)
 {
     if (mapId.isEmpty())
         return nullptr;
 
-    auto it = m_imageMaps.constFind(mapId);
-    if (it == m_imageMaps.cend()) {
+    auto it = m_mapMetadata.constFind(mapId);
+    if (it == m_mapMetadata.cend()) {
         const QString path = QDir("maps").filePath(mapId + "/metadata.json");
         if (!QFileInfo(path).isFile())
             return nullptr;
 
-        auto metadata = ImageMapMetadata::load(path);
+        auto metadata = MapMetadata::load(path);
         if (!metadata)
             return nullptr;
 
-        it = m_imageMaps.insert(mapId, std::move(*metadata));
+        it = m_mapMetadata.insert(mapId, std::move(*metadata));
     }
 
     return &it.value();
@@ -259,41 +252,33 @@ void MainWindow::updateMap()
     if (config.id.isEmpty())
         return;
 
-    const QDir mapsDir("maps");
-
-    const QString svgPath = mapsDir.filePath(config.id + ".svg");
-
-    const QString metadataPath = mapsDir.filePath(config.id + "/metadata.json");
+    const MapMetadata *metadata = mapMetadata(config.id);
+    if (!metadata)
+        return;
 
     const QString layerId = ui->layersComboBox->currentData().toString();
+    const MapLayer *layer = metadata->layer(layerId);
+    const MapLayer *defaultLayer = metadata->layer();
 
     bool loaded = false;
     QString levelName;
 
-    if (QFileInfo(metadataPath).isFile()) {
-        const ImageMapMetadata *metadata = imageMapMetadata(config.id);
-        if (!metadata)
+    if (metadata->type == MapMetadata::Type::Svg) {
+        if (!metadata->layers.isEmpty() && !layer)
             return;
 
-        const ImageMapLayer *layer = metadata->layer(layerId);
+        const QString svgLayer = layer ? layer->id : QString();
+        levelName = layer ? layer->mapLevel : QString();
+        if (levelName.isEmpty())
+            levelName = config.levelNameForSvgLayer(svgLayer);
 
-        if (!layer) {
-            qWarning() << "Unknown image map layer:" << layerId;
+        loaded = ui->mapView->loadSvgMap(metadata->filePath, svgLayer, metadata->defaultLayer);
+    } else {
+        if (!layer || !defaultLayer)
             return;
-        }
-
-        const ImageMapLayer *defaultLayer = metadata->layer(metadata->defaultLayer);
-
-        if (!defaultLayer) {
-            qWarning() << "Unknown image map layer:" << metadata->defaultLayer;
-            return;
-        }
 
         levelName = layer->mapLevel;
         loaded = ui->mapView->loadImageMap(*layer, *defaultLayer);
-    } else if (QFileInfo(svgPath).isFile()) {
-        levelName = config.levelNameForSvgLayer(layerId);
-        loaded = ui->mapView->loadSvgMap(svgPath, layerId, config.defaultSvgLayer);
     }
 
     if (!loaded) {
@@ -327,27 +312,13 @@ void MainWindow::updateMapLayers(const QString &preferredLayer)
 
     QString defaultLayer;
 
-    if (const ImageMapMetadata *metadata = imageMapMetadata(mapId)) {
-        QStringList layerIds = metadata->layers.keys();
-        layerIds.sort();
-
-        for (const QString &id : layerIds) {
-            const auto it = metadata->layers.constFind(id);
-            const QString name = it.value().name(m_settings.language());
-            ui->layersComboBox->addItem(name.isEmpty() ? id : name, id);
+    if (const MapMetadata *metadata = mapMetadata(mapId)) {
+        for (const MapLayer &layer : metadata->layers) {
+            const QString name = layer.name(m_settings.language());
+            ui->layersComboBox->addItem(name.isEmpty() ? layer.id : name, layer.id);
         }
 
         defaultLayer = metadata->defaultLayer;
-    } else {
-        const MapConfig config = ui->mapsComboBox->currentData().value<MapConfig>();
-
-        for (const SvgMapLayer &layer : config.svgLayers) {
-            const QString name = layer.id == config.defaultSvgLayer
-                    ? tr("Ground level") : layer.name;
-            ui->layersComboBox->addItem(name, layer.id);
-        }
-
-        defaultLayer = config.defaultSvgLayer;
     }
 
     int index = ui->layersComboBox->findData(preferredLayer);

@@ -94,7 +94,11 @@ output = Path(output_path)
 
 # Retain hand-edited layer names and the preferred initial layer on regeneration.
 previous = json.loads(output.read_text(encoding="utf-8")) if output.is_file() else {}
-previous_layers = previous.get("layers", {})
+previous_layers = previous.get("layers", [])
+# Accept old metadata as input during migration.
+if isinstance(previous_layers, dict):
+    previous_layers = [{"id": key, **value} for key, value in previous_layers.items()]
+previous_layers = {layer["id"]: layer for layer in previous_layers}
 
 layers = {}
 with open(manifest_path, encoding="utf-8") as manifest:
@@ -102,6 +106,8 @@ with open(manifest_path, encoding="utf-8") as manifest:
         layer_id, filename, sw, sh, w, h, ox, oy = line.rstrip("\n").split("\t")
         old = previous_layers.get(layer_id, {})
         layer = {
+            **old,
+            "id": layer_id,
             "file": filename,
             "offsetX": int(ox),
             "offsetY": int(oy),
@@ -110,15 +116,17 @@ with open(manifest_path, encoding="utf-8") as manifest:
             "sourceWidth": int(sw),
             "sourceHeight": int(sh),
         }
-        if "name" in old:
-            layer["name"] = old["name"]
         layers[layer_id] = layer
 
 # Keep other top-level metadata fields, if any.
-result = {**previous, "zoom": int(zoom), "layers": layers}
+order = [key for key in previous_layers if key in layers]
+order.extend(key for key in layers if key not in order)
+result = {**previous, "type": "png", "zoom": int(zoom),
+          "layers": [layers[key] for key in order]}
+result.pop("layerOrder", None)
 default_layer = previous.get("defaultLayer")
 if default_layer not in layers:
-    result["defaultLayer"] = next(iter(layers))
+    result["defaultLayer"] = order[0]
 
 # Atomic replacement of metadata, so partial JSON is not left behind.
 tmp = output.with_suffix(".json.tmp")

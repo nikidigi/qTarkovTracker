@@ -1,0 +1,39 @@
+{
+  "type": "svg",
+  "file": "map.svg",
+  "defaultLayer": "Ground_Level",
+  "layers": [
+    {
+      "id": "Ground_Level",
+      "mapLevel": "Ground level",
+      "name": {
+        "en": "Ground level",
+        "ru": "Первый этаж"
+      }
+    },
+    {
+      "id": "Second_Floor",
+      "mapLevel": "2nd Floor",
+      "name": {
+        "en": "2nd Floor",
+        "ru": "Второй этаж"
+      }
+    },
+    {
+      "id": "Third_Floor",
+      "mapLevel": "3rd Floor",
+      "name": {
+        "en": "3rd Floor",
+        "ru": "Третий этаж"
+      }
+    },
+    {
+      "id": "Underground_Level",
+      "mapLevel": "Garage",
+      "name": {
+        "en": "Garage",
+        "ru": "Гараж"
+      }
+    }
+  ]
+}

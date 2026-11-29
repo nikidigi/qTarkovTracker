@@ -1,7 +1,9 @@
 {
+  "type": "png",
   "zoom": 4,
-  "layers": {
-    "1st": {
+  "layers": [
+    {
+      "id": "1st",
       "mapLevel": "Ground level",
       "file": "1st.png",
       "offsetX": 94,
@@ -15,7 +17,8 @@
         "ru": "Первый уровень"
       }
     },
-    "2nd": {
+    {
+      "id": "2nd",
       "mapLevel": "Second Level",
       "file": "2nd.png",
       "offsetX": 443,
@@ -29,7 +32,8 @@
         "ru": "Второй уровень"
       }
     },
-    "technical": {
+    {
+      "id": "technical",
       "mapLevel": "Technical",
       "file": "technical.png",
       "offsetX": 615,
@@ -43,6 +47,6 @@
         "ru": "Технический уровень"
       }
     }
-  },
+  ],
   "defaultLayer": "1st"
 }

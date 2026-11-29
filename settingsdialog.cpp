@@ -9,27 +9,20 @@
 #include "screenshotparser.h"
 #include "tarkovapi/cachemanager.h"
 
-SettingsDialog::SettingsDialog(const AppSettings &settings, QWidget *parent):
-    m_settings(settings),
-    QDialog(parent),
-    ui(new Ui::SettingsDialog)
+SettingsDialog::SettingsDialog(const AppSettings &settings, QWidget *parent)
+    : m_settings(settings), QDialog(parent), ui(new Ui::SettingsDialog)
 {
     ui->setupUi(this);
 
-    setWindowFlags(
-            Qt::Dialog |
-            Qt::CustomizeWindowHint |
-            Qt::WindowTitleHint |
-            Qt::WindowCloseButtonHint
-            );
+    setWindowFlags(Qt::Dialog | Qt::CustomizeWindowHint | Qt::WindowTitleHint
+                   | Qt::WindowCloseButtonHint);
 
-    connect(ui->okButton, &QPushButton::clicked,
-            this, &QDialog::accept);
+    connect(ui->okButton, &QPushButton::clicked, this, &QDialog::accept);
 
-    connect(ui->cancelButton, &QPushButton::clicked,
-            this, &QDialog::reject);
+    connect(ui->cancelButton, &QPushButton::clicked, this, &QDialog::reject);
 
-    connect(ui->removeScreenshotsButton, &QPushButton::clicked, this, &SettingsDialog::clearScreenshots);
+    connect(ui->removeScreenshotsButton, &QPushButton::clicked, this,
+            &SettingsDialog::clearScreenshots);
     connect(ui->clearCacheButton, &QPushButton::clicked, this, &SettingsDialog::clearCache);
 
     connect(ui->browseButton, &QPushButton::clicked, this, &SettingsDialog::browseScreenshotsDir);
@@ -58,15 +51,11 @@ void SettingsDialog::clearScreenshots()
     QDir dir(ui->screenshotsDirectoryEdit->text());
 
     if (!dir.exists()) {
-        ui->screenshotsDescription->showStatus(
-                tr("Screenshots directory does not exist"),
-                "error"
-                );
+        ui->screenshotsDescription->showStatus(tr("Screenshots directory does not exist"), "error");
         return;
     }
 
-    const QFileInfoList files =
-            dir.entryInfoList({ "*.png", "*.PNG" }, QDir::Files);
+    const QFileInfoList files = dir.entryInfoList({ "*.png", "*.PNG" }, QDir::Files);
 
     int removedFiles = 0;
 
@@ -78,21 +67,15 @@ void SettingsDialog::clearScreenshots()
     }
 
     ui->screenshotsDescription->showStatus(
-            tr("%1 of %2 screenshots removed")
-                    .arg(removedFiles)
-                    .arg(files.count()),
-            "success"
-            );
+            tr("%1 of %2 screenshots removed").arg(removedFiles).arg(files.count()), "success");
 }
 
 void SettingsDialog::clearCache()
 {
     const bool cleared = TarkovApi::CacheManager::clear();
 
-    ui->cacheDescription->showStatus(
-            cleared ? tr("Cache cleared") : tr("Error clearing cache"),
-            cleared ? "success" : "error"
-            );
+    ui->cacheDescription->showStatus(cleared ? tr("Cache cleared") : tr("Error clearing cache"),
+                                     cleared ? "success" : "error");
 }
 
 void SettingsDialog::browseScreenshotsDir()
@@ -100,7 +83,7 @@ void SettingsDialog::browseScreenshotsDir()
     const QString directory = QFileDialog::getExistingDirectory(
             this, tr("Select screenshots directory"),
             ui->screenshotsDirectoryEdit->text().isEmpty() ? QDir::currentPath()
-                                                        : ui->screenshotsDirectoryEdit->text());
+                                                           : ui->screenshotsDirectoryEdit->text());
 
     if (!directory.isEmpty())
         ui->screenshotsDirectoryEdit->setText(directory);

@@ -152,12 +152,12 @@ void HeaderWidget::initMarkersPopup(const AppSettings &settings)
     m_markersPopup->setFilterEnabled(false);
 
     m_markersPopup->setItems({
-        { tr("PMC extracts"), "extracts/pmc", settings.markerVisible("extracts/pmc") },
-        { tr("Scav extracts"), "extracts/scav", settings.markerVisible("extracts/scav") },
-        { tr("Shared extracts"), "extracts/shared", settings.markerVisible("extracts/shared") },
-        { tr("Transits"), "extracts/transit", settings.markerVisible("extracts/transit") },
-        { tr("Locks"), "locks", settings.markerVisible("locks") },
-        { tr("Switches"), "switches", settings.markerVisible("switches") },
+            { tr("PMC extracts"), "extracts/pmc", settings.markerVisible("extracts/pmc") },
+            { tr("Scav extracts"), "extracts/scav", settings.markerVisible("extracts/scav") },
+            { tr("Shared extracts"), "extracts/shared", settings.markerVisible("extracts/shared") },
+            { tr("Transits"), "extracts/transit", settings.markerVisible("extracts/transit") },
+            { tr("Locks"), "locks", settings.markerVisible("locks") },
+            { tr("Switches"), "switches", settings.markerVisible("switches") },
     });
 
     auto *markersButton = findChild<QToolButton *>("markersButton");

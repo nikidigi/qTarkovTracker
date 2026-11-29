@@ -5,7 +5,7 @@
 
 #include <utility>
 
-bool ImageMapItem::load(const ImageMapLayer &layer)
+bool ImageMapItem::load(const MapLayer &layer)
 {
     QPixmap pixmap(layer.filePath);
 

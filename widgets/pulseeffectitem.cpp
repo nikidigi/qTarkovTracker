@@ -5,8 +5,7 @@
 
 #include <cmath>
 
-PulseEffectItem::PulseEffectItem(QGraphicsItem *parent)
-    : QGraphicsObject(parent)
+PulseEffectItem::PulseEffectItem(QGraphicsItem *parent) : QGraphicsObject(parent)
 {
     setAcceptedMouseButtons(Qt::NoButton);
     setZValue(-1);
@@ -17,24 +16,20 @@ PulseEffectItem::PulseEffectItem(QGraphicsItem *parent)
     m_animation.setLoopCount(-1);
     m_animation.setEasingCurve(QEasingCurve::Linear);
 
-    connect(&m_animation, &QVariantAnimation::valueChanged,
-            this, [this](const QVariant &value) {
-                m_progress = value.toReal();
-                update();
-            });
+    connect(&m_animation, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
+        m_progress = value.toReal();
+        update();
+    });
 }
 
 QRectF PulseEffectItem::boundingRect() const
 {
     const qreal radius = MaxRadius + PenWidth;
 
-    return QRectF(-radius, -radius,
-                  radius * 2, radius * 2);
+    return QRectF(-radius, -radius, radius * 2, radius * 2);
 }
 
-void PulseEffectItem::paint(QPainter *painter,
-                            const QStyleOptionGraphicsItem *,
-                            QWidget *)
+void PulseEffectItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *, QWidget *)
 {
     painter->setRenderHint(QPainter::Antialiasing);
     painter->setBrush(Qt::NoBrush);
@@ -42,17 +37,11 @@ void PulseEffectItem::paint(QPainter *painter,
     for (int i = 0; i < 2; ++i) {
         const qreal progress = std::fmod(m_progress + i * 0.5, 1.0);
 
-        const qreal radius =
-                MinRadius + progress * (MaxRadius - MinRadius);
+        const qreal radius = MinRadius + progress * (MaxRadius - MinRadius);
 
-        const int alpha = static_cast<int>(
-                150 * (1.0 - progress)
-                );
+        const int alpha = static_cast<int>(150 * (1.0 - progress));
 
-        painter->setPen(QPen(
-                QColor(80, 180, 255, alpha),
-                PenWidth
-                ));
+        painter->setPen(QPen(QColor(80, 180, 255, alpha), PenWidth));
 
         painter->drawEllipse(QPointF(0, 0), radius, radius);
     }

@@ -1,15 +1,17 @@
-#ifndef IMAGEMAPMETADATA_H
-#define IMAGEMAPMETADATA_H
+#ifndef MAPMETADATA_H
+#define MAPMETADATA_H
 
 #include <QHash>
+#include <QList>
 #include <QPoint>
 #include <QSize>
 #include <QString>
 
 #include <optional>
 
-struct ImageMapLayer
+struct MapLayer
 {
+    QString id;
     int zoom = 0;
     QString filePath;
     QString mapLevel;
@@ -29,15 +31,18 @@ struct ImageMapLayer
     }
 };
 
-struct ImageMapMetadata
+struct MapMetadata
 {
-    int zoom = 0;
+    enum class Type { Svg, Png };
+
+    Type type = Type::Svg;
+    QString filePath;
     QString defaultLayer;
-    QHash<QString, ImageMapLayer> layers;
+    QList<MapLayer> layers;
 
-    static std::optional<ImageMapMetadata> load(const QString &filePath);
+    static std::optional<MapMetadata> load(const QString &filePath);
 
-    const ImageMapLayer *layer(const QString &layerId = { }) const;
+    const MapLayer *layer(const QString &layerId = { }) const;
 };
 
-#endif // IMAGEMAPMETADATA_H
+#endif // MAPMETADATA_H

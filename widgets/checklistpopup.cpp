@@ -114,17 +114,11 @@ void CheckListPopup::showBelow(QToolButton *button)
         y = buttonPos.y() - popupSize.height() - spacing;
     }
 
-    x = std::clamp(
-            x,
-            available.left(),
-            std::max(available.left(), available.right() + 1 - popupSize.width())
-            );
+    x = std::clamp(x, available.left(),
+                   std::max(available.left(), available.right() + 1 - popupSize.width()));
 
-    y = std::clamp(
-            y,
-            available.top(),
-            std::max(available.top(), available.bottom() + 1 - popupSize.height())
-            );
+    y = std::clamp(y, available.top(),
+                   std::max(available.top(), available.bottom() + 1 - popupSize.height()));
 
     move(x, y);
     show();
@@ -156,10 +150,7 @@ void CheckListPopup::updateListHeight()
     constexpr int rowHeight = 38;
     constexpr int maxHeight = 400;
 
-    const int height = std::min(
-            visibleCount * (rowHeight + m_list->spacing()),
-            maxHeight
-            );
+    const int height = std::min(visibleCount * (rowHeight + m_list->spacing()), maxHeight);
 
     m_list->setFixedHeight(std::max(height, rowHeight));
 

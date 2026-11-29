@@ -8,7 +8,7 @@
 
 #include "tarkovapi/client.h"
 
-#include "imagemapmetadata.h"
+#include "mapmetadata.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -47,9 +47,9 @@ private:
     TarkovApi::Client m_api;
     ScreenshotWatcher m_screenshotWatcher;
 
-    QHash<QString, ImageMapMetadata> m_imageMaps;
+    QHash<QString, MapMetadata> m_mapMetadata;
 
-    const ImageMapMetadata *imageMapMetadata(const QString &mapId);
+    const MapMetadata *mapMetadata(const QString &mapId);
     void fetchAll();
 };
 #endif // MAINWINDOW_H

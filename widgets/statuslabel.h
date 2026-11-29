@@ -11,9 +11,7 @@ class StatusLabel : public QLabel
 public:
     explicit StatusLabel(QWidget *parent = nullptr);
 
-    void showStatus(const QString &message,
-                    const QString &status,
-                    int duration = 3000);
+    void showStatus(const QString &message, const QString &status, int duration = 3000);
 
 private:
     QTimer m_timer;

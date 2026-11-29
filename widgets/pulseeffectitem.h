@@ -13,9 +13,7 @@ public:
 
     QRectF boundingRect() const override;
 
-    void paint(QPainter *painter,
-               const QStyleOptionGraphicsItem *option,
-               QWidget *widget) override;
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
     void start();
     void stop();
@@ -28,6 +26,5 @@ private:
     static constexpr qreal MaxRadius = 50.0;
     static constexpr qreal PenWidth = 2.0;
 };
-
 
 #endif // PULSEEFFECTITEM_H
