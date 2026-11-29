@@ -52,36 +52,43 @@ QList<MapConfig> MapConfigLoader::parse(const QByteArray &json)
             config.svgPath = QUrl(svgPath);
             config.defaultSvgLayer = map.value("svgLayer").toString();
 
+            // Levels are independent from the map image format (SVG or PNG).
+            const auto groundHeight = map.value(
+                map.contains("heightRange") ? "heightRange" : "_heightRange"
+            ).toArray();
+
+            MapLevel groundLevel { "Ground level", config.defaultSvgLayer, {} };
+            if (groundHeight.size() == 2)
+                groundLevel.heightRanges.append({ groundHeight[0].toDouble(),
+                                                  groundHeight[1].toDouble() });
+            if (!groundLevel.heightRanges.isEmpty() || !config.defaultSvgLayer.isEmpty())
+                config.levels.append(groundLevel);
+
             if (!config.defaultSvgLayer.isEmpty()) {
-                SvgMapLayer groundLayer { config.defaultSvgLayer, "Ground level", {} };
-                const auto groundHeight = map.value(
-                                                     map.contains("heightRange") ? "heightRange" : "_heightRange"
-                                                     ).toArray();
-                if (groundHeight.size() == 2)
-                    groundLayer.heightRanges.append({ groundHeight[0].toDouble(),
-                                                      groundHeight[1].toDouble() });
-                config.svgLayers.append(groundLayer);
-
-                for (const auto &layerValue : map.value("layers").toArray()) {
-                    const auto layerObject = layerValue.toObject();
-                    const QString id = layerObject.value("svgLayer").toString();
-
-                    if (id.isEmpty() || id == config.defaultSvgLayer)
-                        continue;
-
-                    const QString name = layerObject.value("name").toString();
-                    SvgMapLayer layer { id, name.isEmpty() ? id : name, {} };
-
-                    for (const auto &extentValue : layerObject.value("extents").toArray()) {
-                        const auto height = extentValue.toObject().value("height").toArray();
-                        if (height.size() == 2)
-                            layer.heightRanges.append({ height[0].toDouble(),
-                                                        height[1].toDouble() });
-                    }
-
-                    config.svgLayers.append(layer);
-                }
+                config.svgLayers.append({ config.defaultSvgLayer, groundLevel.name,
+                                          groundLevel.heightRanges });
             }
+
+            for (const auto &layerValue : map.value("layers").toArray()) {
+                const auto layerObject = layerValue.toObject();
+                const QString id = layerObject.value("svgLayer").toString();
+                const QString name = layerObject.value("name").toString();
+                MapLevel level { name.isEmpty() ? id : name, id, {} };
+
+                for (const auto &extentValue : layerObject.value("extents").toArray()) {
+                    const auto height = extentValue.toObject().value("height").toArray();
+                    if (height.size() == 2)
+                        level.heightRanges.append({ height[0].toDouble(),
+                                                    height[1].toDouble() });
+                }
+
+                if (!level.name.isEmpty())
+                    config.levels.append(level);
+
+                if (!id.isEmpty() && id != config.defaultSvgLayer)
+                    config.svgLayers.append({ id, level.name, level.heightRanges });
+            }
+
             config.coordinateRotation = map.value("coordinateRotation").toDouble();
 
             for (int i = 0; i < 4; ++i)

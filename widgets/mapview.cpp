@@ -229,7 +229,7 @@ void MapView::addLabels(const MapConfig &config, const QString &layerId)
     font.setBold(true);
 
     for (const auto &label : config.labels) {
-        if (!config.labelVisibleOnLayer(label, layerId))
+        if (!config.labelVisibleOnLevel(label, layerId))
             continue;
 
         const QPointF pos = config.convert(label.position.x(), label.position.y());

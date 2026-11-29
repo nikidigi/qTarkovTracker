@@ -83,22 +83,32 @@ QPointF MapConfig::normalizeToBounds(double gameX, double gameZ) const
     return { (point.x() - minX) / width, (point.y() - minY) / height };
 }
 
-bool MapConfig::labelVisibleOnLayer(const MapLabel &label, const QString &layerId) const
+QString MapConfig::levelNameForSvgLayer(const QString &layerId) const
 {
-    for (const auto &layer : svgLayers) {
-        if (layer.id != layerId)
+    for (const auto &level : levels) {
+        if (!level.svgLayer.isEmpty() && level.svgLayer == layerId)
+            return level.name;
+    }
+
+    return {};
+}
+
+bool MapConfig::labelVisibleOnLevel(const MapLabel &label, const QString &levelName) const
+{
+    if (levelName.isEmpty())
+        return true;
+
+    for (const auto &level : levels) {
+        if (level.name != levelName)
             continue;
 
-        // A layer without height metadata cannot safely filter labels.
-        if (layer.heightRanges.isEmpty())
+        if (level.heightRanges.isEmpty())
             return true;
 
-        for (const auto &range : layer.heightRanges) {
-            // Use positive overlap: adjacent floors only touch at their boundary.
+        for (const auto &range : level.heightRanges) {
             if (label.top > range.first && label.bottom < range.second)
                 return true;
 
-            // Some labels represent a single height (bottom == top).
             if (label.bottom == label.top &&
                 label.bottom >= range.first && label.top <= range.second)
                 return true;
@@ -107,6 +117,6 @@ bool MapConfig::labelVisibleOnLayer(const MapLabel &label, const QString &layerI
         return false;
     }
 
-    // Maps without SVG layers (including PNG maps) retain their labels.
+    // Unknown level: avoid hiding all labels on maps without height metadata.
     return true;
 }

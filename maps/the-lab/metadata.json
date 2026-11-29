@@ -2,6 +2,7 @@
   "zoom": 4,
   "layers": {
     "1st": {
+      "mapLevel": "Ground level",
       "file": "1st.png",
       "offsetX": 94,
       "offsetY": 490,
@@ -15,6 +16,7 @@
       }
     },
     "2nd": {
+      "mapLevel": "Second Level",
       "file": "2nd.png",
       "offsetX": 443,
       "offsetY": 498,
@@ -28,6 +30,7 @@
       }
     },
     "technical": {
+      "mapLevel": "Technical",
       "file": "technical.png",
       "offsetX": 615,
       "offsetY": 486,

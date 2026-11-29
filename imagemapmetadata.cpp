@@ -54,6 +54,7 @@ std::optional<ImageMapMetadata> ImageMapMetadata::load(const QString &filePath)
 
         layer.zoom = metadata.zoom;
         layer.filePath = directory.absoluteFilePath(filename);
+        layer.mapLevel = object.value("mapLevel").toString();
 
         layer.offset = QPoint(object.value("offsetX").toInt(-1), object.value("offsetY").toInt(-1));
 

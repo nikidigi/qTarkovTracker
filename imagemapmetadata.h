@@ -12,6 +12,7 @@ struct ImageMapLayer
 {
     int zoom = 0;
     QString filePath;
+    QString mapLevel;
     QPoint offset;
     QSize size;
     QSize sourceSize;

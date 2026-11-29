@@ -268,6 +268,7 @@ void MainWindow::updateMap()
     const QString layerId = ui->layersComboBox->currentData().toString();
 
     bool loaded = false;
+    QString levelName;
 
     if (QFileInfo(metadataPath).isFile()) {
         const ImageMapMetadata *metadata = imageMapMetadata(config.id);
@@ -288,8 +289,10 @@ void MainWindow::updateMap()
             return;
         }
 
+        levelName = layer->mapLevel;
         loaded = ui->mapView->loadImageMap(*layer, *defaultLayer);
     } else if (QFileInfo(svgPath).isFile()) {
+        levelName = config.levelNameForSvgLayer(layerId);
         loaded = ui->mapView->loadSvgMap(svgPath, layerId, config.defaultSvgLayer);
     }
 
@@ -306,7 +309,7 @@ void MainWindow::updateMap()
     ui->mapView->addItems(m_api.mapsResponse().transits(config.id), config);
     ui->mapView->addItems(m_api.mapsResponse().switches(config.id), config);
 
-    ui->mapView->addLabels(config, layerId);
+    ui->mapView->addLabels(config, levelName);
 
     restoreTasks();
 

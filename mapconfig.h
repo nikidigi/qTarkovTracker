@@ -27,14 +27,23 @@ struct SvgMapLayer
     QList<QPair<double, double>> heightRanges;
 };
 
+struct MapLevel
+{
+    QString name;
+    QString svgLayer;
+    QList<QPair<double, double>> heightRanges;
+};
+
 struct MapConfig
 {
     QString id;
     QUrl svgPath;
     QString defaultSvgLayer;
     QList<SvgMapLayer> svgLayers;
+    QList<MapLevel> levels;
 
-    bool labelVisibleOnLayer(const MapLabel &label, const QString &layerId) const;
+    bool labelVisibleOnLevel(const MapLabel &label, const QString &levelName) const;
+    QString levelNameForSvgLayer(const QString &layerId) const;
 
     // [scaleX, offsetX, scaleY, offsetY]
     double transform[4] = { };
